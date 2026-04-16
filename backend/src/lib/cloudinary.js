@@ -1,8 +1,12 @@
 import { v2 as cloudinary } from "cloudinary";
+import dotenv from "dotenv";
+import { fileURLToPath } from "url";
+import path from "path";
 
-import { config } from "dotenv";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-config();
+dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
